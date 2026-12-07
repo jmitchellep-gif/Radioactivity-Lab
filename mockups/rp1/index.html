@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP 1 bench and lab book mock-ups</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<!--
+  Static mock-ups for the A level Practicals Lab, RP 1 (stationary waves on a string).
+  Not the real lab: nothing here is wired to the physics model.
+  Screens: ?s=1 … ?s=9.  Add &raw to hide the Back/Next strip (used for screenshots).
+  Pictures made by John's other AI are shown as numbered placeholders (134-137).
+-->
+<style>
+:root{
+  /* Graphite look (style guide, chosen by John 7 Dec 2026) */
+  --bg:#14171C; --card:#1C2128; --card2:#242A33; --line:#333B46; --line2:#46505E;
+  --text:#eef4f6; --muted:#9aa6b2; --icon:#b7c3cf;
+  --sel:#1d4253; --sel-bd:#56B4E9;
+  --amber:#ffc53d; --amber-ink:#3b2a00;
+  --sky:#56B4E9; --blue:#0072B2; --verm:#D55E00; --purple:#CC79A7; --orange:#E69F00;
+  --danger-text:#f0a073;
+  /* Lab book paper */
+  --paper:#FCFBF7; --grid-s:#DCE4E8; --grid-l:#A9BCC4; --ink:#1B2A33; --ink-muted:#5b6b75;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.4 Inter,system-ui,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+i.sym{font-style:italic}
+
+/* Viewer strip (not part of the lab) */
+#viewer{position:fixed;left:0;right:0;top:0;height:40px;background:#000;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;color:#ccc;z-index:50}
+#viewer b{color:#fff}
+#viewer button{background:#222;border:1px solid #555;border-radius:8px;padding:4px 12px;cursor:pointer}
+body.raw #viewer{display:none}
+#app{position:absolute;left:0;right:0;top:40px;bottom:0}
+body.raw #app{top:0}
+
+/* Frame */
+.top{position:absolute;left:0;right:0;top:0;height:96px}
+.brand{position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:10px}
+.brand h1{font-size:21px;font-weight:700}
+.brand .sub{font-size:14px;color:var(--muted);font-weight:600;margin-top:1px}
+.modes{position:absolute;left:50%;transform:translateX(-50%);top:46px;display:flex;gap:10px}
+.mode{width:200px;height:44px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:none;background:var(--card);display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:600}
+.mode .dot{width:9px;height:9px;border-radius:50%;background:#0b0d10;border:1px solid var(--line2)}
+.mode.on{background:var(--sel);border-color:var(--sel-bd)}
+.mode.on .dot{background:var(--sky);box-shadow:0 0 6px var(--sky);border-color:var(--sky)}
+
+.rail{position:absolute;left:12px;top:104px;bottom:12px;width:112px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.railtab{height:96px;border-radius:12px;border:1px solid var(--sel-bd);background:var(--sel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:14px;font-weight:600;position:relative}
+.railtab .dot{position:absolute;left:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 6px var(--sky)}
+
+.stage{position:absolute;left:138px;top:104px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel{position:absolute;right:12px;top:104px;bottom:12px;width:330px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:14px}
+
+.runbar{position:absolute;left:0;right:0;top:0;height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 12px}
+.last{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.last .lbl{font-size:14px;color:var(--muted);font-weight:600}
+.last .v{font-size:17px;font-weight:600}
+.last .u{font-size:14px;color:var(--muted)}
+.spacer{flex:1}
+.btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
+.btn.main{height:44px;background:var(--amber);color:var(--amber-ink);border-color:var(--amber);font-size:17px;font-weight:700}
+.btn.small{height:34px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn.on{background:var(--sel);border-color:var(--sel-bd)}
+.btn svg{flex:none}
+
+.benchwrap{position:absolute;left:0;right:0;top:64px}
+.controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:12px}
+.ctl{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctl .name{font-size:14px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.25}
+.ctl .val{font-size:21px;font-weight:600}
+.ctl .val small{font-size:14px;color:var(--muted);font-weight:600;margin-left:3px}
+.ctl.locked{opacity:.62}
+.ctl .row{display:flex;align-items:center;gap:8px}
+.step{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+.lcd{background:#0b0f0c;border:1px solid #2c3530;border-radius:8px;height:46px;min-width:122px;padding:0 10px;display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:28px;font-weight:600;color:#f3f6f0;letter-spacing:.5px}
+.lcd small{font-size:14px;color:#aab3ad}
+.knob{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--muted);font-weight:600}
+
+h2{font-size:17px;font-weight:700}
+.tiles{display:flex;gap:8px}
+.tile{flex:1;height:84px;border-radius:12px;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;text-align:center;line-height:1.2;padding:0 4px}
+.tile.on{background:var(--sel);border-color:var(--sel-bd)}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;padding:3px 0}
+.kv span:first-child{color:var(--muted);font-size:14px;font-weight:600}
+.kv b{font-weight:600}
+.next{font-size:16px}
+.info{color:var(--sky);font-size:14px;font-weight:600;margin-left:4px}
+.pctl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pctl .name{font-size:14px;font-weight:600;color:var(--muted)}
+.pctl .val{font-size:21px;font-weight:600}
+.pctl .val small{font-size:14px;color:var(--muted);margin-left:3px}
+
+/* Lab book */
+.book{position:absolute;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:-10px 0 28px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.bookshadow{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(-8px 6px 18px rgba(0,0,0,.5))}
+.bookshadow>*{pointer-events:auto}
+.book.flat{border:1px solid var(--line)}
+.bookhead{height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;background:transparent}
+.btab{width:120px;height:36px;border-radius:9px;border:1px solid #cfd6da;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--ink);background:#fff}
+.btab.on{background:#e3eff7;border-color:var(--blue);color:#0b3a57}
+.bookhead .title{margin-left:auto;font-size:14px;color:var(--ink-muted);font-weight:600}
+.booktools{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap}
+.bbtn{height:34px;padding:0 12px;border-radius:8px;border:1px solid #c3ccd1;background:#fff;color:var(--ink);font-size:14px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap}
+.bbtn.on{background:#e3eff7;border-color:var(--blue)}
+.bbtn.danger{border-color:#e2a07a;color:#a8430a}
+.bookbody{flex:1;position:relative;overflow:hidden;padding:0 12px 12px}
+table.lb{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+table.lb th,table.lb td{border:1px solid #9fb0b8;padding:0 8px;height:31px;text-align:center}
+table.lb th{font-weight:600;background:#f3f6f7}
+table.lb td.anom{text-decoration:line-through;color:#6b7a83;position:relative}
+table.lb td.flag{outline:2px solid var(--orange);outline-offset:-2px}
+table.lb td.empty{color:#9aa7ae}
+table.lb td.blank{background:#fff}
+.note{position:absolute;background:#fff4e0;border:1px solid var(--orange);color:#5a3a00;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;width:max-content;max-width:230px;line-height:1.3}
+.anomtag{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-block;margin-left:4px;border:1.5px solid var(--ink);border-radius:999px;padding:0 6px}
+.results{display:flex;gap:16px;align-items:center;padding:8px 12px;border-top:1px solid #e3e1d8;background:#f4f2ea;font-size:15px;white-space:nowrap}
+.results b{font-weight:700}
+.split{flex:1;display:flex;min-height:0}
+.split .half{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bookbody.compact table.lb th,.bookbody.compact table.lb td{padding:0 4px;height:29px}
+.results{flex-wrap:wrap;row-gap:2px}
+.emptyhint{margin-top:14px;font-size:16px;color:var(--ink-muted);text-align:center}
+</style>
+</head>
+<body>
+<div id="viewer"><button id="prev">◀ Back</button><button id="nextb">Next ▶</button><span id="vlabel"></span></div>
+<div id="app"></div>
+<script>
+/* ---------- Demo data (made up, from the plan's model settings: string B, hanger + 100 g) ---------- */
+const DEMO=[ // l, f1, f2, f3, anomaly index (or -1)
+ [0.400,55.6,53.1,54.2,-1],
+ [0.500,44.5,42.4,43.6,-1],
+ [0.600,35.3,37.2,36.4,-1],
+ [0.700,32.0,62.4,30.4,1],
+ [0.800,28.2,26.3,27.4,-1],
+ [0.900,25.1,23.5,24.3,-1],
+ [1.000,22.6,21.1,22.0,-1]];
+function rowStats(r){const v=[r[1],r[2],r[3]].filter((_,i)=>i!==r[4]);const m=v.reduce((a,b)=>a+b,0)/v.length;return{mean:m,half:(Math.max(...v)-Math.min(...v))/2,x:1/r[0]};}
+
+const SCREENS=[
+ {bench:'B1',book:null,label:'1 · Bench option B1: controls in the right panel'},
+ {bench:'B2',book:null,label:'2 · Bench option B2: controls under the bench, steps in the right panel'},
+ {bench:'B2',book:'L1',tab:'table',label:'3 · Lab book option L1 (over the right side): Table'},
+ {bench:'B2',book:'L1',tab:'graph',label:'4 · Lab book option L1 (over the right side): Graph'},
+ {bench:'B2',book:'L2',tab:'table',label:'5 · Lab book option L2 (side by side, bench shrinks): Table'},
+ {bench:'B2',book:'L2',tab:'graph',label:'6 · Lab book option L2 (side by side, bench shrinks): Graph'},
+ {bench:'B2',book:'L3',tab:'both',label:'7 · Lab book option L3 (big book): table and graph side by side, no tabs'},
+ {bench:'B2',book:'L1',tab:'table',empty:true,label:'8 · Empty start: L1 Table before any reading'}];
+
+const q=new URLSearchParams(location.search);
+let idx=Math.max(1,Math.min(SCREENS.length,+(q.get('s')||1)))-1;
+if(q.has('raw'))document.body.classList.add('raw');
+
+/* ---------- Icons (simple line icons) ---------- */
+const I={
+ wave:`<svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#F0E442" stroke-width="2.2" stroke-linecap="round"><path d="M2 10 C 8 -2, 22 -2, 28 10"/><path d="M2 10 C 8 22, 22 22, 28 10"/></svg>`,
+ length:`<svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h24M3 11l4-4M3 11l4 4M27 11l-4-4M27 11l-4 4M3 3v16M27 3v16"/></svg>`,
+ tension:`<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2v6"/><circle cx="13" cy="9" r="2"/><path d="M8 13h10l3 11H5z"/></svg>`,
+ mu:`<svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h24" stroke-width="1.4"/><path d="M3 12h24" stroke-width="2.4"/><path d="M3 18h24" stroke-width="3.8"/></svg>`,
+ book:`<svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3C7.5 1.5 4.5 1.3 1.5 2v13c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1V2c-3-.7-6-.5-8.5 1zM10 3v13"/></svg>`,
+ rec:`<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="currentColor"/></svg>`,
+ lock:`<svg width="13" height="14" viewBox="0 0 13 14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="6" width="10" height="7" rx="1.5"/><path d="M3.8 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg>`};
+function knob(label,deg){return `<div class="knob"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#2e3540" stroke="#5a6574" stroke-width="2"/><circle cx="23" cy="23" r="14" fill="#3a4350"/><line x1="23" y1="23" x2="${23+15*Math.sin(deg*Math.PI/180)}" y2="${23-15*Math.cos(deg*Math.PI/180)}" stroke="#eef4f6" stroke-width="3" stroke-linecap="round"/></svg>${label}</div>`}
+
+/* ---------- Bench drawing (code-drawn string, bridge, rule; pictures are placeholders) ---------- */
+function ph(x,y,w,h,n,name){return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="rgba(86,180,233,.06)" stroke="#6f7c8c" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" font-size="14" font-weight="700" fill="#b7c3cf">${n}</text><text x="${x+w/2}" y="${y+h/2+14}" text-anchor="middle" font-size="13" font-weight="600" fill="#9aa6b2">${name}</text></g>`}
+function benchSVG(w,h,opts){
+  const L=0.600;
+  const benchY=Math.round(h*(opts.bench==='B1'?0.52:0.60));
+  const vibW=96,vibH=86, vx=18, vy=benchY-vibH;
+  const x0=vx+vibW-14, sy=vy+18;                  // string leaves the vibrator here
+  const pulR=20, pulX=w-78, pulY=sy+pulR;          // pulley at the right
+  const span=(pulX-pulR-28)-x0, ppm=span/1.2;      // pixels per metre (0 to 1.2 m)
+  const xb=x0+L*ppm;
+  let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">`;
+  // bench top
+  s+=`<rect x="0" y="${benchY}" width="${w-58}" height="${h-benchY}" fill="#262c35"/><line x1="0" y1="${benchY}" x2="${w-58}" y2="${benchY}" stroke="#46505E" stroke-width="2"/>`;
+  // metre rule (lying on the bench, 0 at the vibrator)
+  const ry=benchY+14, rh=30;
+  s+=`<rect x="${x0-18}" y="${ry}" width="${1.2*ppm+36}" height="${rh}" rx="3" fill="#E6DDC3" stroke="#b9ad8c"/>`;
+  for(let c=0;c<=120;c++){const x=x0+c/100*ppm;const big=c%10===0, mid=c%5===0;
+    s+=`<line x1="${x}" y1="${ry}" x2="${x}" y2="${ry+(big?14:mid?10:6)}" stroke="#3a2f1a" stroke-width="${big?1.4:0.8}"/>`;
+    if(big&&c%20===0) s+=`<text x="${x}" y="${ry+27}" text-anchor="middle" font-size="13" font-weight="600" fill="#3a2f1a">${(c/100).toFixed(1)}</text>`;}
+  s+=`<text x="${x0+1.2*ppm+24}" y="${ry+21}" font-size="13" font-weight="600" fill="#9aa6b2">m</text>`;
+  // string: vibrating part (first harmonic envelope) + still part over bridge to pulley
+  const A=opts.empty?0:Math.min(30,(benchY-sy)*0.45);
+  let up=`M${x0} ${sy}`, dn=`M${x0} ${sy}`;
+  for(let i=1;i<=40;i++){const x=x0+(xb-x0)*i/40, y=A*Math.sin(Math.PI*i/40); up+=` L${x.toFixed(1)} ${(sy-y).toFixed(1)}`; dn+=` L${x.toFixed(1)} ${(sy+y).toFixed(1)}`;}
+  const fillPts=[];for(let i=0;i<=40;i++){fillPts.push([x0+(xb-x0)*i/40, sy-A*Math.sin(Math.PI*i/40)])}for(let i=40;i>=0;i--){fillPts.push([x0+(xb-x0)*i/40, sy+A*Math.sin(Math.PI*i/40)])}
+  s+=`<path d="M${fillPts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')} Z" fill="rgba(240,228,66,.10)"/>`;
+  s+=`<path d="${up}" fill="none" stroke="#F0E442" stroke-width="2.4"/><path d="${dn}" fill="none" stroke="#F0E442" stroke-width="2.4" opacity=".55"/>`;
+  s+=`<line x1="${xb}" y1="${sy}" x2="${pulX-2}" y2="${sy}" stroke="#eef4f6" stroke-width="2"/>`;
+  // bridge (wedge on a block)
+  s+=`<path d="M${xb-12} ${benchY} L${xb} ${sy} L${xb+12} ${benchY} Z" fill="#8c96a3" stroke="#c9d1da" stroke-width="1.4"/>`;
+  s+=`<text x="${xb}" y="${sy-A-12}" text-anchor="middle" font-size="14" font-weight="600" fill="#b7c3cf">bridge</text>`;
+  // length marker l
+  const ly=benchY-14;
+  s+=`<g stroke="#56B4E9" stroke-width="1.6"><line x1="${x0}" y1="${ly}" x2="${xb}" y2="${ly}"/><line x1="${x0}" y1="${ly-6}" x2="${x0}" y2="${ly+6}"/><line x1="${xb}" y1="${ly-6}" x2="${xb}" y2="${ly+6}"/></g>`;
+  s+=`<rect x="${(x0+xb)/2-14}" y="${ly-11}" width="28" height="22" rx="5" fill="#262c35"/><text x="${(x0+xb)/2}" y="${ly+5}" text-anchor="middle" font-size="16" font-style="italic" font-weight="600" fill="#56B4E9">l</text>`;
+  // placeholders: vibrator, pulley, hanger
+  s+=ph(vx,vy,vibW,vibH,'134','Vibrator');
+  s+=ph(pulX-44,sy-28,88,64,'136','Pulley');
+  s+=`<line x1="${pulX+pulR}" y1="${sy+30}" x2="${pulX+pulR}" y2="${benchY+40}" stroke="#eef4f6" stroke-width="2"/>`;
+  s+=ph(pulX+pulR-30,benchY+40,60,Math.max(56,h-benchY-48),'137','Hanger');
+  s+=`</svg>`;
+  return s;
+}
+
+/* ---------- Graph on lab book paper ---------- */
+function graphSVG(w,h){
+  const padL=62,padB=52,padT=14,padR=20;
+  const gw=w-padL-padR, gh=h-padT-padB;
+  // exam-style scales: 0.2 m⁻¹ and 5 Hz per large square (10 small squares)
+  const xmin=0.8,xmax=2.6,ymin=20,ymax=60, nx=90, ny=80;
+  const sq=Math.floor(Math.min(gw/nx,gh/ny)*10)/10;
+  const W=nx*sq, H=ny*sq, ox=padL+Math.floor((gw-W)/2), oy=padT+H;
+  const X=v=>ox+(v-xmin)/(xmax-xmin)*W, Y=v=>oy-(v-ymin)/(ymax-ymin)*H;
+  let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">`;
+  for(let i=0;i<=nx;i++){const big=i%10===0;s+=`<line x1="${ox+i*sq}" y1="${padT}" x2="${ox+i*sq}" y2="${oy}" stroke="${big?'#A9BCC4':'#DCE4E8'}" stroke-width="${big?1:.7}"/>`}
+  for(let j=0;j<=ny;j++){const big=j%10===0;s+=`<line x1="${ox}" y1="${oy-j*sq}" x2="${ox+W}" y2="${oy-j*sq}" stroke="${big?'#A9BCC4':'#DCE4E8'}" stroke-width="${big?1:.7}"/>`}
+  // axes + ticks
+  s+=`<g stroke="#1B2A33" stroke-width="1.6"><line x1="${ox}" y1="${oy}" x2="${ox+W}" y2="${oy}"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${padT}"/></g>`;
+  for(let v=0.8;v<=2.6001;v+=0.2){const x=X(v);if(x>ox+W+1)break;s+=`<line x1="${x}" y1="${oy}" x2="${x}" y2="${oy+5}" stroke="#1B2A33"/><text x="${x}" y="${oy+20}" text-anchor="middle" font-size="13" fill="#1B2A33">${v.toFixed(1)}</text>`}
+  for(let v=20;v<=60;v+=5){const y=Y(v);if(y<padT-1)break;s+=`<line x1="${ox-5}" y1="${y}" x2="${ox}" y2="${y}" stroke="#1B2A33"/><text x="${ox-9}" y="${y+4}" text-anchor="end" font-size="13" fill="#1B2A33">${v}</text>`}
+  s+=`<text x="${ox+W/2}" y="${oy+40}" text-anchor="middle" font-size="14" fill="#1B2A33"><tspan font-style="italic">1/l</tspan> / m⁻¹</text>`;
+  s+=`<text transform="translate(${ox-46} ${padT+H/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="#1B2A33">mean <tspan font-style="italic">f</tspan> / Hz</text>`;
+  // lines
+  const pts=DEMO.map(r=>{const st=rowStats(r);return{x:st.x,y:Math.round(st.mean*10)/10,e:st.half}});
+  const n=pts.length,sx=pts.reduce((a,p)=>a+p.x,0),sy=pts.reduce((a,p)=>a+p.y,0),sxx=pts.reduce((a,p)=>a+p.x*p.x,0),sxy=pts.reduce((a,p)=>a+p.x*p.y,0);
+  const m=(n*sxy-sx*sy)/(n*sxx-sx*sx), c=(sy-m*sx)/n;
+  const line=(m,c,col,dash)=>{const xa=0.95,xb=2.55;return `<line x1="${X(xa)}" y1="${Y(m*xa+c)}" x2="${X(xb)}" y2="${Y(m*xb+c)}" stroke="${col}" stroke-width="2" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`};
+  const key=(i,col,dash,lab)=>{const y=padT+18+i*22, x=ox+14;return `<line x1="${x}" y1="${y}" x2="${x+36}" y2="${y}" stroke="${col}" stroke-width="2.2" ${dash?`stroke-dasharray="${dash}"`:''}/><text x="${x+44}" y="${y+4.5}" font-size="13" font-weight="700" fill="${col}">${lab}</text>`};
+  // steepest: bottom of the first error bar to the top of the last; shallowest: the other way round
+  const p0=pts[pts.length-1], p1=pts[0];
+  const ms=((p1.y+p1.e)-(p0.y-p0.e))/(p1.x-p0.x), cs=(p0.y-p0.e)-ms*p0.x, mh=((p1.y-p1.e)-(p0.y+p0.e))/(p1.x-p0.x), ch=(p0.y+p0.e)-mh*p0.x;
+  // gradient triangle on best fit, from 1.00 to 2.50
+  const tA={x:X(1.0),y:Y(m*1.0+c)}, tB={x:X(2.5),y:Y(m*2.5+c)};
+  s+=`<g stroke="#1B2A33" stroke-width="1.2" stroke-dasharray="4 4" fill="none"><line x1="${tA.x}" y1="${tA.y}" x2="${tB.x}" y2="${tA.y}"/><line x1="${tB.x}" y1="${tA.y}" x2="${tB.x}" y2="${tB.y}"/></g>`;
+  s+=`<text x="${(tA.x+tB.x)/2}" y="${tA.y-8}" text-anchor="middle" font-size="13" fill="#1B2A33">Δ(<tspan font-style="italic">1/l</tspan>) = 1.50 m⁻¹</text>`;
+  s+=`<text x="${tB.x-8}" y="${(tA.y+tB.y)/2+40}" text-anchor="end" font-size="13" fill="#1B2A33">Δ<tspan font-style="italic">f</tspan> = ${(m*1.5).toFixed(1)} Hz</text>`;
+  s+=`<rect x="${ox+6}" y="${padT+5}" width="132" height="72" fill="#FCFBF7" stroke="#A9BCC4"/>`;
+  s+=key(0,'#0072B2','','best fit')+key(1,'#D55E00','9 6','steepest')+key(2,'#CC79A7','2 5','shallowest');
+  s+=line(mh,ch,'#CC79A7','2 5');
+  s+=line(ms,cs,'#D55E00','9 6');
+  s+=line(m,c,'#0072B2','');
+  // points: crosses with error bars
+  pts.forEach(p=>{const x=X(p.x),y=Y(p.y),e1=Y(p.y+p.e),e2=Y(p.y-p.e);
+    s+=`<g stroke="#1B2A33" stroke-width="1.3"><line x1="${x}" y1="${e1}" x2="${x}" y2="${e2}"/><line x1="${x-4}" y1="${e1}" x2="${x+4}" y2="${e1}"/><line x1="${x-4}" y1="${e2}" x2="${x+4}" y2="${e2}"/><line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y+5}" stroke-width="1.8"/><line x1="${x-5}" y1="${y+5}" x2="${x+5}" y2="${y-5}" stroke-width="1.8"/></g>`});
+  s+=`</svg>`;
+  return {svg:s,m,ms,mh};
+}
+
+/* ---------- Screen ---------- */
+function render(){
+  const S=SCREENS[idx];
+  document.getElementById('vlabel').innerHTML=`<b>${S.label}</b> &nbsp;(screen ${idx+1} of ${SCREENS.length})`;
+  const W=innerWidth, app=document.getElementById('app'), H=app.clientHeight;
+  const empty=!!S.empty;
+  const stageL=138, panelW=330;
+  let stageW=W-stageL-12-12-panelW;      // stage fills between rail and panel
+  let bookW=0, bookL=0, panelShown=true;
+  if(S.book==='L2'){ bookW=Math.round(W*0.42); panelShown=false; stageW=W-stageL-12-12-bookW; }
+  // L1: the book's left edge lines up just after the Length card; L3: just after the signal generator
+  if(S.book==='L1'){ bookW=W-12-(stageL+12+300+12+170+12); }
+  if(S.book==='L3'){ bookW=W-12-(stageL+12+300+12); }
+  const lastHTML= empty?`<div class="last"><span class="lbl">Last</span><span class="u">no reading yet</span></div>`
+    :`<div class="last"><span class="lbl">Last</span><span class="v num"><i class="sym">l</i> = 0.600<span class="u"> m</span></span><span class="v num"><i class="sym">f</i> = 36.3<span class="u"> Hz</span></span></div>`;
+  const open=!!S.book;
+  const showLast = stageW>=660;
+  let h=`<div class="top"><div class="brand">${I.wave}<h1>Practicals Lab</h1></div>
+   <div class="modes"><div class="mode on"><span class="dot"></span>Explore</div><div class="mode"><span class="dot"></span>Learn</div><div class="mode"><span class="dot"></span>Check</div></div></div>
+   <div class="rail"><div class="railtab"><span class="dot"></span><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#b7c3cf" stroke-width="2" stroke-linecap="round"><path d="M2 10 C 8 0, 22 0, 28 10"/><path d="M2 10 C 8 20, 22 20, 28 10"/></svg>RP 1<br>Stationary waves</div></div>`;
+  h+=`<div class="stage" id="stage" style="width:${stageW}px">
+     <div class="runbar">${showLast?lastHTML:''}<div class="spacer"></div><button class="btn main">${I.rec}Record reading</button><button class="btn ${open?'on':''}">${I.book}${open?'Close lab book':'Lab book'}</button></div>
+     <div class="benchwrap" id="bench"></div>`;
+  const ctrlH = S.bench==='B2'?150:0;
+  if(S.bench==='B2'){
+    h+=`<div class="controls" id="controls" style="height:${ctrlH-12}px">
+      <div class="ctl" style="flex:0 0 ${S.book==='L2'?262:300}px"><div class="name">Signal generator</div>
+        <div class="row" style="justify-content:space-between"><div class="lcd num">${empty?'0.0':'36.3'}<small>Hz</small></div>${knob('Coarse',empty?-140:-40)}${knob('Fine',20)}</div></div>
+      <div class="ctl" style="${S.book==='L1'?'flex:0 0 170px':'flex:1'}"><div class="name">Length <i class="sym">l</i></div><div class="val num">0.600<small>m</small></div><div class="row"><span class="step">−</span><span class="step">+</span></div></div>
+      <div class="ctl locked" style="flex:1"><div class="name">${I.lock} Masses · kept</div><div class="val num">100 g</div><div class="name">+ 100 g hanger</div></div>
+    </div>`;
+  }
+  h+=`</div>`;
+  if(panelShown){
+    if(S.bench==='B2'){
+      h+=`<div class="panel"><h2>What are you changing?</h2>
+       <div class="tiles"><div class="tile on">${I.length}Length</div><div class="tile">${I.tension}Tension</div><div class="tile">${I.mu}Mass per unit length</div></div>
+       <div class="card"><h2 style="margin-bottom:6px">Kept the same</h2>
+        <div class="kv"><span>Masses</span><b class="num">100 g + hanger</b></div>
+        <div class="kv"><span>String</span><b class="num">B, μ = 1.02 g m⁻¹</b></div></div>
+       <div class="card next"><h2 style="margin-bottom:6px">Next</h2>Turn the frequency up slowly from low. Stop where the loop is biggest, then press Record reading.<span class="info">ⓘ</span></div>
+       <div style="flex:1"></div>
+       <button class="btn" style="justify-content:center">Measure the string…</button></div>`;
+    } else {
+      h+=`<div class="panel" style="gap:10px"><h2>What are you changing?</h2>
+       <div class="tiles"><div class="tile on">${I.length}Length</div><div class="tile">${I.tension}Tension</div><div class="tile">${I.mu}Mass per unit length</div></div>
+       <div class="card"><div class="name" style="font-size:14px;font-weight:600;color:var(--muted)">Signal generator</div>
+         <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><div class="lcd num">36.3<small>Hz</small></div>${knob('Coarse',-40)}${knob('Fine',20)}</div></div>
+       <div class="card pctl"><span class="name">Length <i class="sym">l</i></span><span class="val num">0.600<small>m</small></span><span style="display:flex;gap:6px"><span class="step">−</span><span class="step">+</span></span></div>
+       <div class="card pctl" style="opacity:.62"><span class="name">${I.lock} Masses</span><span class="val num">100 g<small>+ hanger</small></span><span class="name">Kept</span></div>
+       <div class="card pctl" style="opacity:.62"><span class="name">${I.lock} String</span><span class="val num">B</span><span class="name">Kept</span></div>
+       <div style="flex:1"></div>
+       <button class="btn" style="justify-content:center">Measure the string…</button></div>`;
+    }
+  }
+  if(open){
+    const top=104+64; // book sits below the run bar, so Record reading and Close lab book stay in view
+    const right=12, width = S.book==='L2'? bookW : bookW;
+    const cut=width-panelW; // the book's top row sits over the panel only, so the run bar stays in view
+    const clip = S.book==='L2' ? '' : `clip-path:polygon(${cut}px 0,100% 0,100% 100%,0 100%,0 64px,${cut}px 64px)`;
+    const style = `right:${right}px;top:104px;bottom:12px;width:${width}px;${clip}`;
+    h+=`<div class="bookshadow"><div class="book ${S.book==='L2'?'flat':''}" id="book" style="${style}"><div class="bookhead" style="height:64px;padding-left:${S.book==='L2'?12:cut+16}px">${S.tab==='both'?'<h2 style="color:var(--ink)">Lab book</h2>':`<div class="btab ${S.tab==='table'?'on':''}">Table</div><div class="btab ${S.tab==='graph'?'on':''}">Graph</div>`}</div>`;
+    const tableTools=`<div class="booktools"><span class="bbtn">Add column</span><span class="bbtn">Mark anomaly</span><span class="bbtn">Check table</span><span class="spacer"></span><span class="bbtn danger">Clear table…</span></div>`;
+    const tableHTML=()=>{let t='';
+      if(empty){
+        t+=`<table class="lb"><tr><th rowspan="2" class="blank" style="width:18%"></th><th colspan="3" class="blank"></th><th rowspan="2" class="blank"></th></tr><tr><th class="blank"></th><th class="blank"></th><th class="blank"></th></tr>`;
+        for(let i=0;i<6;i++)t+=`<tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>`;
+        t+=`</table><div class="emptyhint">Write the headings with their units. Your readings appear here when you press Record reading.</div>`;
+      } else {
+        t+=`<table class="lb"><tr><th rowspan="2"><i>l</i> / m</th><th colspan="3"><i>f</i> / Hz</th><th rowspan="2">mean <i>f</i> / Hz</th><th rowspan="2">1/<i>l</i> / m⁻¹</th></tr><tr><th>1</th><th>2</th><th>3</th></tr>`;
+        DEMO.forEach((r,ri)=>{const st=rowStats(r);t+=`<tr><td>${r[0].toFixed(3)}</td>`;
+          [1,2,3].forEach(k=>{t+= (r[4]===k-1)?`<td class="anom">${r[k].toFixed(1)}</td>`:`<td>${r[k].toFixed(1)}</td>`});
+          const meanTxt = ri===2? '36.30' : st.mean.toFixed(1);
+          t+=`<td ${ri===2?'class="flag" id="flagcell"':''}>${meanTxt}</td><td>${(1/r[0]).toFixed(2)}</td></tr>`});
+        t+=`<tr><td class="empty">0.300</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr></table>`;
+        t+=`<div class="note" id="note">Use the same decimal places as the readings: 36.3</div>`;
+      }
+      return t;};
+    const graphTools=`<div class="booktools"><span class="bbtn">Scales…</span><span class="bbtn on">Error bars</span><span class="bbtn on">Best fit</span><span class="bbtn on">Steepest</span><span class="bbtn on">Shallowest</span><span class="bbtn on">Gradient</span></div>`;
+    if(S.tab==='table'){
+      h+=tableTools+`<div class="bookbody" id="tbody">${tableHTML()}</div>`;
+    } else if(S.tab==='graph'){
+      h+=graphTools+`<div class="bookbody" id="gbody"></div><div class="results" id="results"></div>`;
+    } else {
+      h+=`<div class="split"><div class="half" style="flex:0 0 46%">${tableTools}<div class="bookbody compact" id="tbody">${tableHTML()}</div></div>
+          <div class="half" style="flex:1;border-left:1px solid #e3e1d8">${graphTools}<div class="bookbody" id="gbody"></div><div class="results" id="results"></div></div></div>`;
+    }
+    h+=`</div></div>`;
+  }
+  app.innerHTML=h;
+  // bench drawing at real pixel size
+  const stage=document.getElementById('stage');
+  const bh=stage.clientHeight-64-(S.bench==='B2'?ctrlH:0);
+  document.getElementById('bench').innerHTML=benchSVG(stage.clientWidth,bh,S);
+  // table notes placed beside the cells
+  const fc=document.getElementById('flagcell'), note=document.getElementById('note'), tb=document.getElementById('tbody');
+  if(fc&&note){const r=fc.getBoundingClientRect(),b=tb.getBoundingClientRect();
+    note.style.top=(r.bottom-b.top+6)+'px'; note.style.right='14px';
+    const tbl=tb.querySelector('table').getBoundingClientRect();
+    note.style.top=(tbl.bottom-b.top+10)+'px'; note.style.left='12px'; note.style.right='auto';
+    // pointer marks: outline on the cells shows which notes belong where
+  }
+  const gb=document.getElementById('gbody');
+  if(gb){const g=graphSVG(gb.clientWidth-24,gb.clientHeight-14);gb.innerHTML=g.svg;
+    const pct=((g.ms-g.mh)/2)/g.m*100;
+    document.getElementById('results').innerHTML=`<span>Gradient <b class="num">${g.m.toFixed(1)} Hz m</b></span><span><i>v</i> = 2 × gradient = <b class="num">${(2*g.m).toFixed(1)} m/s</b></span><span>± <b class="num">${pct.toFixed(1)}%</b></span>`;}
+}
+document.getElementById('prev').onclick=()=>{idx=(idx+SCREENS.length-1)%SCREENS.length;render()};
+document.getElementById('nextb').onclick=()=>{idx=(idx+1)%SCREENS.length;render()};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('nextb').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()});
+addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>
